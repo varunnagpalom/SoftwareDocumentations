@@ -1,0 +1,72 @@
+ID,Title,Description,Acceptance Criteria
+EMD-01,"Setup Backend Java Spring Boot Project","As a Backend Developer, I want to initialize a new Spring Boot project with all the necessary dependencies so that I have a foundational codebase for developing the Employee microservice.","1. A new Spring Boot project is created using Spring Initializr.
+2. The pom.xml or build.gradle includes dependencies for Spring Web, Spring Data JPA, MySQL Driver, and Spring Validation.
+3. The project has a standard package structure (e.g., com.example.employeedashboard.controller, .service, .repository, .model).
+4. The application can be run successfully and is accessible on the configured local port (e.g., 8080).
+5. The application.properties file is configured for a local MySQL database connection."
+EMD-02,"Setup Frontend React SPA Project","As a Frontend Developer, I want to initialize a new React Single Page Application (SPA) so that I have a foundational structure for building the UI.","1. A new React project is created using a standard tool like `Create React App` or `Vite`.
+2. Dependencies for `react-router-dom` (for routing) and `axios` (for API calls) are added.
+3. A basic folder structure is in place (e.g., `/src/components`, `/src/pages`, `/src/services`).
+4. The application can be started successfully and displays a placeholder ""Welcome"" page."
+EMD-03,"Create Employee Database Schema","As a Database Administrator/Backend Developer, I want to create the `employees` table in the MySQL database according to the specified schema so that employee data can be persisted.","1. An SQL script is created to define the `employees` table.
+2. The script, when executed, creates a table with all the specified columns: `employee_id`, `name`, `date_of_joining`, `status`, `department`, `salary`, `manager_id`, `created_at`, `updated_at`.
+3. All data types, constraints (`PRIMARY KEY`, `NOT NULL`, `FOREIGN KEY`), and default values are implemented as defined in the data requirements.
+4. The `status` and `department` columns correctly use the `ENUM` data type with the specified values."
+EMD-04,"Build the Login Page UI","As an HR User, I want to see a login page with fields for my credentials so that I can initiate the process of logging into the dashboard.","1. A route `/login` is created which renders the Login page.
+2. The page displays a clear header, such as ""Employee Management Dashboard Login"".
+3. The page contains a form with an input field for ""Username"" and a password field for ""Password"".
+4. A ""Login"" button is present on the form.
+5. An area for displaying error messages exists but is initially hidden."
+EMD-05,"User Authentication and Redirection","As an HR User, I want to submit my credentials on the login page and be redirected to the dashboard upon success, or see an error on failure, so that I can securely access the application.","1. When the ""Login"" button is clicked, a (mocked) authentication request is triggered.
+2. Given a successful authentication, the user is redirected to the `/dashboard` page.
+3. Given a failed authentication, an error message (e.g., ""Invalid credentials"") is displayed on the login page.
+4. Given a failed authentication, the user remains on the `/login` page and the password field is cleared."
+EMD-06,"[Backend] Create API to Get All Employees","As a Frontend Application, I need an API endpoint to fetch a list of all employees so that their details can be displayed on the dashboard.","1. A `GET /api/v1/employees` endpoint is created in the Spring Boot application.
+2. When called, the endpoint retrieves all records from the `employees` table in the database.
+3. The API returns a `200 OK` status with a JSON array of employee objects in the response body.
+4. Each object in the array contains all the required fields: `employeeId`, `name`, `dateOfJoining`, `status`, `department`, `salary`, and `managerId`.
+5. If no employees exist, the API returns a `200 OK` status with an empty JSON array `[]`."
+EMD-07,"[Frontend] Display Employee List on Dashboard","As an HR User, I want to see a list of all employees in a table on the dashboard landing page so that I can get an overview of the workforce.","1. The dashboard page (`/dashboard`) is the default page after a successful login.
+2. On page load, the page calls the `GET /api/v1/employees` API.
+3. A loading indicator is displayed while the data is being fetched.
+4. The fetched data is displayed in a table with columns for Employee ID, Name, Date of Joining, Status, Department, Salary, and Manager ID.
+5. If the API returns an empty list, a message like ""No employees found"" is displayed instead of the table.
+6. Each row in the table has an ""Edit"" button and a ""Delete"" button."
+EMD-08,"[Backend] Create API to Add a New Employee","As a Frontend Application, I need an API endpoint to create a new employee record in the system.","1. A `POST /api/v1/employees` endpoint is created.
+2. The endpoint accepts a JSON request body with `name`, `dateOfJoining`, `department`, `salary`, and optional `managerId`.
+3. The service layer applies all defined data validation rules. On invalid data, it returns a `400 Bad Request` with a descriptive error message.
+4. On successful creation, a new record is saved to the `employees` table with `status` set to `ACTIVE` by default.
+5. The API returns a `201 Created` status and the complete JSON object of the newly created employee, including the auto-generated `employeeId`."
+EMD-09,"[Frontend] Build Create Employee Page and Form","As an HR User, I want to navigate to a dedicated page with a form to enter the details of a new employee.","1. A link/button on the dashboard navigates the user to a `/create-employee` page.
+2. The page displays a form with input fields for Name (text), Date of Joining (date picker), Department (dropdown), Salary (number), and Manager ID (text/number).
+3. The Department dropdown is populated with the allowed enum values.
+4. The form has a ""Save Employee"" button and a ""Cancel"" button. Clicking ""Cancel"" returns the user to the `/dashboard` page without saving."
+EMD-10,"[Frontend] Submit New Employee Data","As an HR User, I want to submit the new employee form and have the employee saved to the system so that the new hire is officially recorded.","1. When the ""Save Employee"" button is clicked, the frontend performs client-side validation on the form fields.
+2. If validation passes, a `POST` request is sent to the `/api/v1/employees` endpoint with the form data.
+3. On a successful API response (`201 Created`), the user is redirected to the `/dashboard` page.
+4. A success notification (e.g., ""Employee created successfully"") is displayed on the dashboard.
+5. If the API returns an error (`400 Bad Request`), relevant error messages are displayed below the form fields."
+EMD-11,"[Backend] Create API to Update an Employee","As a Frontend Application, I need an API endpoint to update the details of an existing employee.","1. A `PUT /api/v1/employees/{id}` endpoint is created.
+2. The endpoint accepts a JSON request body with the fields that can be modified: `name`, `status`, `department`, `salary`, and `managerId`.
+3. The service layer validates the input data. On invalid data, it returns a `400 Bad Request`.
+4. The service logic updates the employee record in the database corresponding to the given `{id}`.
+5. The `employeeId` and `dateOfJoining` fields are not modifiable via this endpoint.
+6. On successful update, the API returns a `200 OK` status and the complete, updated employee JSON object."
+EMD-12,"[Frontend] Edit an Existing Employee's Details","As an HR User, I want to click an ""Edit"" button to open a pre-filled form for an employee, modify their details, and save the changes.","1. Clicking the ""Edit"" button on the dashboard navigates the user to `/edit-employee/:id`.
+2. The edit page fetches the data for the specific employee and populates the form fields.
+3. The `Employee ID` and `Date of Joining` fields are displayed but are read-only (disabled).
+4. The user can modify the Name, Status, Department, Salary, and Manager ID.
+5. On clicking ""Update Employee"", a `PUT` request is sent to `/api/v1/employees/:id` with the modified data.
+6. On a successful API response, the user is redirected to the `/dashboard`, and a success notification is shown.
+7. The dashboard list reflects the updated employee information."
+EMD-13,"[Backend] Create API to Soft Delete an Employee","As a Frontend Application, I need an API endpoint to ""delete"" an employee, which should mark them as inactive in the system.","1. A `DELETE /api/v1/employees/{id}` endpoint is created.
+2. When called, the service logic finds the employee record by `{id}`.
+3. Instead of deleting the record, the `status` field is updated to `NOT_ACTIVE`.
+4. All other fields for the employee remain unchanged.
+5. The API returns a `200 OK` status with the updated employee JSON object showing the `NOT_ACTIVE` status."
+EMD-14,"[Frontend] Delete an Employee from the Dashboard","As an HR User, I want to click a ""Delete"" button for an employee to mark them as inactive, so that our records reflect their departure.","1. When the ""Delete"" button in an employee row is clicked, a confirmation modal appears.
+2. The modal asks for confirmation, e.g., ""Are you sure you want to delete [Employee Name]?"".
+3. If the user clicks ""Cancel"", the modal closes and no action is taken.
+4. If the user clicks ""Confirm"", a `DELETE` request is sent to `/api/v1/employees/:id`.
+5. On a successful response, the dashboard list is refreshed (or the specific row is updated) to show the employee's new status as ""Not Active"".
+6. A success notification (e.g., ""Employee status updated to Not Active"") is displayed."
